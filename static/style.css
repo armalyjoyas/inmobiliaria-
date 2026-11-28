@@ -1,0 +1,572 @@
+
+/* =================================
+   1. CONFIGURACION GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: #29123d;
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* =================================
+   2. FONDO DE PINTURA LIQUIDA
+================================= */
+
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -1;
+
+    background:
+        conic-gradient(
+            from 45deg at 30% 40%,
+            #a855f7,
+            #ec4899,
+            #7e22ce,
+            #f472b6,
+            #9333ea,
+            #a855f7
+        );
+
+    filter: blur(65px) saturate(150%);
+    opacity: 0.9;
+
+    animation: pintura 20s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 40%,
+            #f9a8d4 0%,
+            transparent 25%
+        ),
+
+        radial-gradient(
+            ellipse at 65% 55%,
+            #c026d3 0%,
+            transparent 30%
+        ),
+
+        radial-gradient(
+            ellipse at 45% 20%,
+            #7e22ce 0%,
+            transparent 35%
+        );
+
+    filter: blur(35px);
+    mix-blend-mode: screen;
+
+    animation: ondas 15s ease-in-out infinite alternate;
+}
+
+@keyframes pintura {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    100% {
+        transform: rotate(25deg) scale(1.15);
+    }
+}
+
+@keyframes ondas {
+    0% {
+        transform: translate(-4%, 2%) rotate(-5deg);
+    }
+
+    50% {
+        transform: translate(3%, -3%) rotate(8deg);
+    }
+
+    100% {
+        transform: translate(-2%, 4%) rotate(-8deg);
+    }
+}
+
+/* =================================
+   3. BARRA DE NAVEGACION
+================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #f0abfc;
+    margin-left: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #eadcf5;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f9a8d4;
+}
+
+.nav-button,
+.hero-button {
+    text-decoration: none;
+    color: white;
+
+    background: linear-gradient(90deg,
+    #9333ea, #ec4899);
+
+    padding: 12px 22px;
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+.nav-button:hover,
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #ec489966;
+}
+
+
+/* =================================
+   4. PORTADA
+================================= */
+
+.hero {
+    text-align: center;
+    padding: 110px 20px 120px;
+}
+
+.tag {
+    color: #f0abfc;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    margin: 25px 0;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,
+    #d8b4fe, #f9a8d4);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #f3e8ff;
+    max-width: 600px;
+    margin: 0 auto 35px;
+    line-height: 1.7;
+}
+
+.hero-button {
+    display: inline-block;
+}
+
+
+/* =================================
+   5. CATALOGO
+================================= */
+
+main {
+    padding: 50px 8% 100px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 20px;
+}
+
+.section-header h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.section-header p {
+    color: #f3e8ff;
+}
+
+.counter {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 20px;
+    border-radius: 30px;
+}
+
+
+/* =================================
+   6. TARJETAS DE PROPIEDADES
+================================= */
+
+.grid-propiedades {
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 30px;
+}
+
+.property-card {
+    background: rgba(255,255,255,0.09);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 22px;
+    overflow: hidden;
+
+    backdrop-filter: blur(18px);
+
+    transition: 0.35s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-8px);
+
+    background: rgba(255,255,255,0.15);
+
+    box-shadow: 0 15px 40px #00000035;
+}
+
+.property-card summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.property-card summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* =================================
+   7. FOTOGRAFIAS
+================================= */
+
+.property-image {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+.property-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.property-card:hover .property-image img {
+    transform: scale(1.06);
+}
+
+.no-image {
+    height: 100%;
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(135deg,
+    #9333ea, #ec4899);
+}
+
+.image-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    background: #9333ea;
+
+    padding: 8px 13px;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   8. INFORMACION DE PROPIEDADES
+================================= */
+
+.property-info {
+    padding: 23px;
+}
+
+.location {
+    font-size: 12px;
+    color: #f0abfc;
+}
+
+.property-info h3 {
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+.price {
+    color: #f9a8d4;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.features {
+    display: flex;
+    justify-content: space-between;
+    color: #eadcf5;
+    font-size: 13px;
+    gap: 8px;
+}
+
+.expand-text {
+    border-top: 1px solid #ffffff30;
+
+    padding-top: 18px;
+    margin-top: 20px;
+
+    color: #f0abfc;
+    font-size: 13px;
+}
+
+
+/* =================================
+   9. DETALLES EXPANDIBLES
+================================= */
+
+.property-details {
+    padding: 0 23px 25px;
+    animation: aparecer 0.3s ease;
+}
+
+.property-details h3 {
+    margin-bottom: 15px;
+    color: #f0abfc;
+}
+
+.property-details p {
+    color: #eadcf5;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #ffffff20;
+
+    color: #eadcf5;
+    font-size: 14px;
+}
+
+.detail-row strong {
+    color: white;
+}
+
+.details-button {
+    display: block;
+    text-align: center;
+
+    margin-top: 25px;
+    padding: 14px;
+
+    border-radius: 12px;
+
+    color: white;
+    text-decoration: none;
+
+    background: linear-gradient(90deg,
+    #9333ea, #ec4899);
+
+    transition: 0.3s;
+}
+
+.details-button:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+}
+
+
+/* =================================
+   10. CATALOGO VACIO
+================================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+
+    padding: 70px 20px;
+
+    background: #ffffff10;
+    border: 1px solid #ffffff25;
+    border-radius: 20px;
+}
+
+.empty-state p {
+    color: #eadcf5;
+    margin-top: 15px;
+}
+
+
+/* =================================
+   11. ANIMACIONES
+================================= */
+
+
+/* Movimiento lento del fondo */
+
+body::before {
+    animation: pintura 35s ease-in-out infinite alternate;
+}
+
+body::after {
+    animation: ondas 28s ease-in-out infinite alternate;
+}
+
+/* Movimiento principal */
+
+@keyframes pintura {
+    0% {
+        transform: translate(-2%, -1%) rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: translate(2%, 1%) rotate(5deg) scale(1.08);
+    }
+
+    100% {
+        transform: translate(-1%, 2%) rotate(-4deg) scale(1.04);
+    }
+}
+
+/* Movimiento secundario */
+
+@keyframes ondas {
+    0% {
+        transform: translate(-2%, 1%) rotate(-3deg);
+    }
+
+    50% {
+        transform: translate(2%, -2%) rotate(4deg);
+    }
+
+    100% {
+        transform: translate(-1%, 2%) rotate(-3deg);
+    }
+}
+
+
+
+/* =================================
+   12. PIE DE PAGINA
+================================= */
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+
+    background: rgba(0,0,0,0.2);
+
+    border-top: 1px solid #ffffff20;
+}
+
+footer h2 {
+    color: #f0abfc;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #eadcf5;
+    margin-bottom: 20px;
+}
+
+footer span {
+    color: #c4b5d0;
+    font-size: 12px;
+}
+
+
+/* =================================
+   13. DISEÑO RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 80px 20px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    main {
+        padding: 40px 5%;
+    }
+
+}

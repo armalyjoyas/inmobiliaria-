@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA ESTATE | Propiedades</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">NOVA<span>ESTATE</span></a>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#propiedades">Propiedades</a>
+            <a href="#nosotros">Nosotros</a>
+        </nav>
+
+        <a href="#propiedades" class="nav-button">
+            Explorar
+        </a>
+    </header>
+
+
+    <section class="hero" id="inicio">
+
+        <span class="tag">INMOBILIARIA DIGITAL</span>
+
+        <h1>
+            Encuentra un lugar<br>
+            <span>para comenzar algo nuevo.</span>
+        </h1>
+
+        <p>
+            Explora casas, departamentos y propiedades
+            disponibles en Tlalnepantla de Baz.
+        </p>
+
+        <a href="#propiedades" class="hero-button">
+            Descubrir propiedades →
+        </a>
+
+    </section>
+
+
+    <main id="propiedades">
+
+        <section class="section-header">
+
+            <div>
+                <span class="tag">NUESTRO CATÁLOGO</span>
+                <h2>Propiedades disponibles</h2>
+                <p>Descubre los espacios que tenemos para ti.</p>
+            </div>
+
+            <div class="counter">
+                {{ propiedades|length }} propiedades
+            </div>
+
+        </section>
+
+
+        <section class="grid-propiedades">
+
+            {% for propiedad in propiedades %}
+
+            <details class="property-card">
+
+                <summary>
+
+                    <div class="property-image">
+
+                        {% if propiedad["imagen_url"] %}
+
+                       <img
+                             src="{{ url_for('static', filename=propiedad['imagen_url']) }}"
+                             alt="Fotografía del inmueble"
+                             loading="lazy"
+                            >
+                        {% else %}
+
+                        <div class="no-image">
+                            <span>Sin fotografía disponible</span>
+                        </div>
+
+                        {% endif %}
+
+                        <span class="image-label">
+                            EN VENTA
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <span class="location">
+                            {{ propiedad["ubicacion"] or "Ubicación no disponible" }}
+                        </span>
+
+                        <h3>
+                            {{ propiedad["titulo"] or "Propiedad disponible" }}
+                        </h3>
+
+                        <h2 class="price">
+                            {{ propiedad["precio"] or "Consultar precio" }}
+                        </h2>
+
+                        <div class="features">
+
+                            <span>🛏 {{ propiedad["recamaras"] or "N/D" }}</span>
+
+                            <span>🚿 {{ propiedad["banos"] or "N/D" }}</span>
+
+                            <span>🚗 {{ propiedad["estacionamientos"] or "N/D" }}</span>
+
+                        </div>
+
+                        <div class="expand-text">
+                            Ver información completa +
+                        </div>
+
+                    </div>
+
+                </summary>
+
+
+                <div class="property-details">
+
+                    <h3>Información del inmueble</h3>
+
+                    <p>
+                        {{ propiedad["descripcion"] or "Sin descripción disponible." }}
+                    </p>
+
+                    <div class="detail-row">
+                        <span>Superficie</span>
+                        <strong>{{ propiedad["superficie"] or "No especificada" }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Recámaras</span>
+                        <strong>{{ propiedad["recamaras"] or "N/D" }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Baños</span>
+                        <strong>{{ propiedad["banos"] or "N/D" }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Estacionamientos</span>
+                        <strong>{{ propiedad["estacionamientos"] or "N/D" }}</strong>
+                    </div>
+
+                    <a href="{{ propiedad['url_origen'] }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="details-button">
+                        Visitar anuncio original →
+                    </a>
+
+                </div>
+
+            </details>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h2>Próximamente encontrarás tu nuevo hogar.</h2>
+                <p>
+                    Estamos preparando nuestro catálogo de propiedades.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+
+    <footer id="nosotros">
+        <h2>NOVA ESTATE</h2>
+        <p>Explorando nuevas posibilidades inmobiliarias.</p>
+        <span>© 2026 NOVA ESTATE | Tlalnepantla de Baz</span>
+    </footer>
+
+</body>
+</html>
